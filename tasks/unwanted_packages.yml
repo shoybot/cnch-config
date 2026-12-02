@@ -4,4 +4,11 @@
   ansible.builtin.apt:
     name:
       - hexchat
+      - mintchat
+      - thunderbird
+      - webapp-manager
+      - transmission-gtk
+      - celluloid
+      - hypnotix
+      - rhythmbox
     state: absent
