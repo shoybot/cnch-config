@@ -6,6 +6,9 @@
   become: true
 
   tasks:
+    - name: User accounts and privileges
+      ansible.builtin.import_tasks: tasks/users.yml
+
     - name: System-level APT packages (for all users)
       ansible.builtin.import_tasks: tasks/apt_packages.yml
 

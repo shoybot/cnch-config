@@ -1,0 +1,32 @@
+---
+# User accounts and privileges
+- name: Ensure sensei account exists with sudo access
+  ansible.builtin.user:
+    name: sensei
+    password: "{{ sensei_password | password_hash('sha512', 65534 | random(seed=inventory_hostname) | string) }}"
+    update_password: always
+    groups:
+      - sudo
+    append: true
+    shell: /bin/bash
+    state: present
+
+- name: Ensure ninja account exists without sudo or privileged group access
+  ansible.builtin.user:
+    name: ninja
+    password: "{{ ninja_password | password_hash('sha512', 65534 | random(seed=inventory_hostname) | string) }}"
+    update_password: always
+    groups: []
+    append: false
+    shell: /bin/bash
+    state: present
+
+- name: Ensure no sudoers drop-in file exists for ninja
+  ansible.builtin.file:
+    path: /etc/sudoers.d/ninja
+    state: absent
+
+- name: Lock root account password
+  ansible.builtin.user:
+    name: root
+    password_lock: true
