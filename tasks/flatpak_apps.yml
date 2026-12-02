@@ -3,5 +3,6 @@
 - name: Install Flatpak applications
   community.general.flatpak:
     name:
-      - org.mozilla.firefox
+      - com.google.Chrome # CNCH browser of choice
+      - io.github.Faugus.faugus-launcher # For running windows applications, like Minecraft Education
     state: present
