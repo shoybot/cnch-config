@@ -4,9 +4,6 @@
   hosts: localhost
   connection: local
   become: true
-  vars:
-    mcreator_version: "2026.2.33518"
-    mcreator_url: "https://github.com/MCreator/MCreator/releases/download/2026.2.33518/MCreator.2026.2.Linux.64bit.tar.gz"
 
   tasks:
     - name: System-level APT packages (for all users)
