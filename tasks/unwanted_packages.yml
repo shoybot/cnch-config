@@ -3,12 +3,13 @@
 - name: Remove unwanted packages
   ansible.builtin.apt:
     name:
-      - hexchat
-      - mintchat
-      - thunderbird
-      - webapp-manager
-      - transmission-gtk
       - celluloid
+      - firefox
+      - hexchat
       - hypnotix
+      - mintchat
       - rhythmbox
+      - thunderbird
+      - transmission-gtk
+      - webapp-manager
     state: absent
