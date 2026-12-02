@@ -4,6 +4,8 @@
   hosts: localhost
   connection: local
   become: true
+  vars_files:
+    - secrets.yml
 
   tasks:
     - name: User accounts and privileges
