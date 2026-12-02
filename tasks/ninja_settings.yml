@@ -1,0 +1,9 @@
+---
+# "Ninja" account settings
+- name: Set Cinnamon desktop preferences for Ninja
+  become: true
+  become_user: ninja
+  community.general.dconf:
+    key: "/org/cinnamon/desktop/interface/clock-show-date"
+    value: "true"
+    state: present

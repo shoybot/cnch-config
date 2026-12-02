@@ -1,0 +1,7 @@
+---
+# Flatpak apps (for all users)
+- name: Install Flatpak applications
+  community.general.flatpak:
+    name:
+      - org.mozilla.firefox
+    state: present

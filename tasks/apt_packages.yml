@@ -1,0 +1,10 @@
+---
+# System-level APT packages (for all users)
+- name: Install baseline system packages
+  ansible.builtin.apt:
+    name:
+      - git
+      - vim
+      - unattended-upgrades
+    state: present
+    update_cache: true

@@ -1,0 +1,7 @@
+---
+# Unwanted packages (for all users)
+- name: Remove unwanted packages
+  ansible.builtin.apt:
+    name:
+      - hexchat
+    state: absent
