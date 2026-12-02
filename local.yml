@@ -1,6 +1,6 @@
 # local.yml
 ---
-- name: Configure Dojo Laptop
+- name: Configure Dojo Laptops
   hosts: localhost
   connection: local
   become: true
